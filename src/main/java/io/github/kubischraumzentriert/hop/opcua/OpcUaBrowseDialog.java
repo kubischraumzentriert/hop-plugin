@@ -37,6 +37,7 @@ final class OpcUaBrowseDialog {
   private final String endpoint, policy, mode, username, password, serverCertificate;
   private final boolean trustAllServerCertificates;
   private final boolean allowMultiple;
+  private boolean allowObjects;
   private static final int SEARCH_NODE_LIMIT = 10000;
   private static final int SEARCH_RESULT_LIMIT = 1000;
   private static final int SEARCH_DEPTH_LIMIT = 16;
@@ -77,6 +78,14 @@ final class OpcUaBrowseDialog {
       boolean allowMultiple) {
     return new OpcUaBrowseDialog(parent, endpoint, policy, mode, username, password, serverCertificate,
         trustAllServerCertificates, allowMultiple).open();
+  }
+
+  static String openForStartNode(Shell parent, String endpoint, String policy, String mode,
+      String username, String password, String certificate, boolean trustAll) {
+    OpcUaBrowseDialog dialog = new OpcUaBrowseDialog(parent, endpoint, policy, mode, username, password,
+        certificate, trustAll, false);
+    dialog.allowObjects = true;
+    return dialog.open();
   }
 
   private String open() {
@@ -418,7 +427,7 @@ final class OpcUaBrowseDialog {
     for (TreeItem item : items) {
       if (item.getData() instanceof NodeEntry) {
         NodeEntry entry = (NodeEntry) item.getData();
-        if (entry.nodeClass == NodeClass.Variable) selected.add(entry);
+        if (entry.nodeClass == NodeClass.Variable || (allowObjects && entry.nodeClass == NodeClass.Object)) selected.add(entry);
       }
     }
     useButton.setEnabled(!selected.isEmpty() && connection != null);
@@ -433,6 +442,10 @@ final class OpcUaBrowseDialog {
     }
     NodeEntry selectedEntry = selected.get(0);
     NodeId nodeId = selectedEntry.nodeId;
+    if (selectedEntry.nodeClass != NodeClass.Variable) {
+      preview.setText("Startknoten: " + nodeId.toParseableString());
+      return;
+    }
     preview.setText("Lese Wert …\n" + nodeId.toParseableString());
     worker.execute(() -> {
       try {

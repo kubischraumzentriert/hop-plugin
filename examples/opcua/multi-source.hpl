@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <name>OPC UA Multi Source</name>
+    <description>Two independent sources with source diagnostics</description>
+    <pipeline_type>Normal</pipeline_type>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>Read A</from>
+      <to>Tag A</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Read B</from>
+      <to>Tag B</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tag A</from>
+      <to>Publish</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tag B</from>
+      <to>Publish</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Read A</name>
+    <type>KubischOpcUaRead</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <endpoint>opc.tcp://127.0.0.1:4859/source/</endpoint>
+    <namespace_uri>urn:hop:example:source</namespace_uri>
+    <node_ids>Sequence</node_ids>
+    <polling_enabled>Y</polling_enabled>
+    <polling_interval_ms>200</polling_interval_ms>
+    <poll_count>0</poll_count>
+    <batch_read_enabled>Y</batch_read_enabled>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Tag A</name>
+    <type>Constant</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>100</yloc>
+    </GUI>
+    <fields>
+      <field>
+        <name>source_id</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>SourceA</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+  </transform>
+  <transform>
+    <name>Read B</name>
+    <type>KubischOpcUaRead</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <endpoint>opc.tcp://127.0.0.1:4860/source/</endpoint>
+    <namespace_uri>urn:hop:example:source</namespace_uri>
+    <node_ids>Sequence</node_ids>
+    <polling_enabled>Y</polling_enabled>
+    <polling_interval_ms>200</polling_interval_ms>
+    <poll_count>0</poll_count>
+    <batch_read_enabled>Y</batch_read_enabled>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>320</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Tag B</name>
+    <type>Constant</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>320</yloc>
+    </GUI>
+    <fields>
+      <field>
+        <name>source_id</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>SourceB</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+  </transform>
+  <transform>
+    <name>Publish</name>
+    <type>KubischOpcUaServer</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <bind_address>127.0.0.1</bind_address>
+    <advertised_host>127.0.0.1</advertised_host>
+    <port>4861</port>
+    <path>/multi-source/</path>
+    <namespace_uri>urn:hop:example:multi-source</namespace_uri>
+    <source_node_id_field>node_id</source_node_id_field>
+    <source_id_field>source_id</source_id_field>
+    <diagnostics_enabled>Y</diagnostics_enabled>
+    <security_policy>None</security_policy>
+    <security_mode>None</security_mode>
+    <variables>
+      <variable>
+        <nodeId>SequenceA</nodeId>
+        <browseName>SequenceA</browseName>
+        <dataType>Int64</dataType>
+        <inputField>value_native</inputField>
+        <initialValue>0</initialValue>
+        <sourceId>SourceA</sourceId>
+        <sourceNodeId>Sequence</sourceNodeId>
+      </variable>
+      <variable>
+        <nodeId>SequenceB</nodeId>
+        <browseName>SequenceB</browseName>
+        <dataType>Int64</dataType>
+        <inputField>value_native</inputField>
+        <initialValue>0</initialValue>
+        <sourceId>SourceB</sourceId>
+        <sourceNodeId>Sequence</sourceNodeId>
+      </variable>
+    </variables>
+    <sources>
+      <source>
+        <source_id>SourceA</source_id>
+        <max_age_ms>2000</max_age_ms>
+      </source>
+      <source>
+        <source_id>SourceB</source_id>
+        <max_age_ms>2000</max_age_ms>
+      </source>
+    </sources>
+    <GUI>
+      <xloc>570</xloc>
+      <yloc>210</yloc>
+    </GUI>
+  </transform>
+</pipeline>

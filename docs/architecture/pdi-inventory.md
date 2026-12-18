@@ -15,8 +15,8 @@ Java liegt unter `opc-ua-plugin/src/main/java/io/github/kubischraumzentriert/pdi
 | Browse und Preview: OpcUaBrowseDialog, OpcUaBrowseNames, OpcUaPreviewDialog | REIMPLEMENT | Hop-UI und Core | Namespace und Leserechte; Read-Pipeline und GUI prüfen | M2 – SWT/Hop-Dialoge |
 | Werte: OpcUaValueMapper, OpcUaOutputSchema | ADAPT | Core und Adapter | Locale, Status und Zeitstempel; OpcUaValueMapperTest, OpcUaWideReadFixtureTest | M2 – Hop ValueMeta |
 | Write: OpcUaWriteStep, OpcUaWriteMeta, OpcUaWriteValueConverter | ADAPT | Core und Hop-Adapter | Unklarer Schreibausgang darf nicht wiederholt werden; OpcUaWriteMetaTest, OpcUaWriteValueConverterTest, write KTR | M4 – Seiteneffekte |
-| Analyze Inventory: OpcUaAnalyzeInventory | ADAPT | Core | Tiefe, Zeit und Knotengrenzen; OpcUaAnalyzeTest, analyze-inventory KTR | M4 – Browsing ohne Hop |
-| Analyze Activity: OpcUaActivityMetrics, OpcUaAnalyzeStep | ADAPT | Core und Adapter | UNREADABLE, unzureichende Proben, unverändert; OpcUaAnalyzeTest | M4 – Ergebnisse als Hop-Zeilen |
+| Analyze Inventory: OpcUaAnalyzeInventory | ADAPT | Core | Tiefe, Zeit und Knotengrenzen; OpcUaAnalyzeTest, analyze-inventory KTR | M4 – Browsing im Core umgesetzt |
+| Analyze Activity: OpcUaActivityMetrics, OpcUaAnalyzeStep | ADAPT | Core und Adapter | UNREADABLE, unzureichende Proben, unverändert; OpcUaAnalyzeTest | M4 – Ergebnisse als Hop-Zeilen umgesetzt |
 | Server: OpcUaServerRuntime, OpcUaServerAddressSpace, OpcUaPublishedVariable | ADAPT | Core | Server-Start/Stop und Variablentypen; OpcUaServerRuntimeIntegrationTest | M5 – Milo-Lifecycle im Hop-Server umgesetzt |
 | Server-Import und Typen: OpcUaServerVariableImporter, OpcUaServerValueConverter | ADAPT | Core und Adapter | Typfehler und leere Werte; OpcUaServerVariableImporterTest, OpcUaServerValueConverterTest | M5 – Hop-Typkonvertierung und Feld-/Read-Import umgesetzt |
 | Mehrquellen und Frische: OpcUaSourceDiagnostic, OpcUaSourceFreshness | REUSE | Core | Timer/Eingangs-Race; OpcUaSourceFreshnessTest, OpcUaSourceDiagnosticTest | M5 – Synchronisierung pro Quelle übernommen |

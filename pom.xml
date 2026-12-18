@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.kubischraumzentriert</groupId>
   <artifactId>hop-opcua</artifactId>
-  <version>0.1.2</version>
+  <version>0.1.3</version>
   <name>Hop OPC UA</name>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

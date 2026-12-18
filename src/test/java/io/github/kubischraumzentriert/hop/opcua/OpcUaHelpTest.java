@@ -10,6 +10,7 @@ class OpcUaHelpTest {
     check(OpcUaReadMeta.class, "opcua-read.md");
     check(OpcUaWriteMeta.class, "opcua-write.md");
     check(OpcUaServerMeta.class, "opcua-server.md");
+    check(OpcUaAnalyzeMeta.class, "opcua-analyze.md");
   }
 
   private static void check(Class<?> meta, String page) {

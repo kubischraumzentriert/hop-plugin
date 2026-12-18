@@ -1,4 +1,8 @@
 # Changelog
+## 0.1.3
+- OPC UA Analyze mit Inventory und Activity ergänzt.
+- Multi-Source-, Inventory- und Activity-Beispiele mit lokalem Testlauf ergänzt.
+
 ## 0.1.2
 - Der native Hop-Hilfebutton öffnet die jeweilige Plugin-Dokumentation. Doppelte Hilfebuttons werden standardmäßig vermieden.
 - Regressionstest für die Dokumentationsadressen aller drei Transforms.

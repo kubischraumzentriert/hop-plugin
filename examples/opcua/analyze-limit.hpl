@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <name>Analyze limited inventory</name>
+    <description>Read-only OPC UA inventory</description>
+    <pipeline_type>Normal</pipeline_type>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>Analyze</from>
+      <to>Observe</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Analyze</name>
+    <type>KubischOpcUaAnalyze</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <mode>Inventory</mode>
+    <endpoint>opc.tcp://127.0.0.1:4859/source/</endpoint>
+    <namespace_uri>urn:hop:example:source</namespace_uri>
+    <node_ids />
+    <start_node_id>nsu=urn:hop:example:source|s=Source</start_node_id>
+    <max_depth>2</max_depth>
+    <max_nodes>1</max_nodes>
+    <max_runtime_ms>10000</max_runtime_ms>
+    <read_test>Y</read_test>
+    <expected_type>Int64</expected_type>
+    <sample_interval_ms>200</sample_interval_ms>
+    <observation_duration_ms>1500</observation_duration_ms>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Observe</name>
+    <type>WriteToLog</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <logmessage>Analyze result</logmessage>
+    <loglevel>Basic</loglevel>
+    <GUI>
+      <xloc>300</xloc>
+      <yloc>100</yloc>
+    </GUI>
+    <fields>
+      <field>
+        <name>node_id</name>
+      </field>
+      <field>
+        <name>analysis_status</name>
+      </field>
+      <field>
+        <name>analysis_result</name>
+      </field>
+      <field>
+        <name>scan_complete</name>
+      </field>
+      <field>
+        <name>sample_count</name>
+      </field>
+      <field>
+        <name>value_changes</name>
+      </field>
+    </fields>
+  </transform>
+</pipeline>

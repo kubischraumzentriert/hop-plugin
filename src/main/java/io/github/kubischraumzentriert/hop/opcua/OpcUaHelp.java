@@ -14,7 +14,14 @@ final class OpcUaHelp {
       "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-write.md";
   static final String SERVER_DOCUMENTATION_URL =
       "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-server.md";
+  static final String ANALYZE_DOCUMENTATION_URL =
+      "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-analyze.md";
   private OpcUaHelp() { }
+
+  static boolean hasAnalyzeOverride() { return System.getProperty("hop.opcua.analyze.help.url") != null; }
+  static void openAnalyze(Shell shell) {
+    open(shell, "hop.opcua.analyze.help.url", ANALYZE_DOCUMENTATION_URL, "opcua-analyze-help.html");
+  }
 
   static boolean hasReadOverride() { return System.getProperty("hop.opcua.help.url") != null; }
   static boolean hasWriteOverride() { return System.getProperty("hop.opcua.write.help.url") != null; }
