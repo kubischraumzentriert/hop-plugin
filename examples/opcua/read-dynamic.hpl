@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <name>Read dynamic</name>
+    <description />
+    <pipeline_type>Normal</pipeline_type>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>Input nodes</from>
+      <to>Read configuration</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Read configuration</from>
+      <to>Observe</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Read configuration</name>
+    <type>KubischOpcUaRead</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <endpoint>opc.tcp://localhost:4840</endpoint>
+    <node_ids />
+    <polling_enabled>Y</polling_enabled>
+    <polling_interval_ms>250</polling_interval_ms>
+    <poll_count>2</poll_count>
+    <batch_read_enabled>Y</batch_read_enabled>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>100</yloc>
+    </GUI>
+    <node_ids_from_input>Y</node_ids_from_input>
+    <node_id_field>node_id</node_id_field>
+    <namespace_uri_field />
+  </transform>
+  <transform>
+    <name>Observe</name>
+    <type>WriteToLog</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <logmessage>OPC UA read output</logmessage>
+    <loglevel>Basic</loglevel>
+    <fields>
+      <field>
+        <name>opcua_node_id</name>
+      </field>
+      <field>
+        <name>opcua_value</name>
+      </field>
+      <field>
+        <name>opcua_capture_id</name>
+      </field>
+    </fields>
+    <GUI>
+      <xloc>300</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Input nodes</name>
+    <type>DataGrid</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <data>
+      <line>
+        <item>i=2259</item>
+      </line>
+      <line>
+        <item>i=2258</item>
+      </line>
+    </data>
+    <fields>
+      <field>
+        <name>node_id</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+    </fields>
+    <GUI>
+      <xloc>50</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+</pipeline>

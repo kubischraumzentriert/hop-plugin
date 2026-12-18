@@ -1,0 +1,6 @@
+Hop OPC UA
+Eigenständiges Plugin-Projekt. Apache Hop und Eclipse Milo sind Projekte ihrer jeweiligen Rechteinhaber.
+Hinweise zu gebündelten Laufzeitbibliotheken stehen unter licenses/THIRD-PARTY.md. Lizenztexte und vorhandene Drittanbieterhinweise liegen unter licenses/.
+
+Protocol helpers and browse dialog adapted from pdi-plugin, MIT licensed.
+See licenses/PDI-MIT.txt for copyright and permission notice.

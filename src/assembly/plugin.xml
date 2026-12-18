@@ -1,0 +1,12 @@
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0">
+  <id>plugin</id><formats><format>zip</format></formats><includeBaseDirectory>false</includeBaseDirectory>
+  <dependencySets><dependencySet><outputDirectory>transforms/kubischopcua/lib</outputDirectory>
+    <useProjectArtifact>false</useProjectArtifact><useTransitiveDependencies>true</useTransitiveDependencies>
+    <scope>runtime</scope>
+  </dependencySet></dependencySets>
+  <files><file><source>target/${project.build.finalName}.jar</source><outputDirectory>transforms/kubischopcua</outputDirectory></file>
+  <file><source>LICENSE</source><outputDirectory>transforms/kubischopcua</outputDirectory></file>
+
+  <file><source>NOTICE</source><outputDirectory>transforms/kubischopcua</outputDirectory></file></files>
+  <fileSets><fileSet><directory>licenses</directory><outputDirectory>transforms/kubischopcua/licenses</outputDirectory></fileSet></fileSets>
+</assembly>
