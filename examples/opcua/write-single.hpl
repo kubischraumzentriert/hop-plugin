@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <name>write-single</name>
+    <description />
+    <pipeline_type>Normal</pipeline_type>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>Write</from>
+      <to>Observe</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Write</name>
+    <type>KubischOpcUaWrite</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <endpoint>opc.tcp://127.0.0.1:4857/write-test/</endpoint>
+    <write_mode>SINGLE</write_mode>
+    <static_node_id>nsu=urn:hop:opcua:write-test|s=Target</static_node_id>
+    <static_value>42</static_value>
+    <static_data_type>Int32</static_data_type>
+    <node_id_field>node_id</node_id_field>
+    <namespace_field />
+    <value_field>value</value_field>
+    <data_type_field>data_type</data_type_field>
+    <continue_on_bad_status>Y</continue_on_bad_status>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Observe</name>
+    <type>WriteToLog</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <logmessage>Write result</logmessage>
+    <loglevel>Basic</loglevel>
+    <fields>
+      <field>
+        <name>opcua_write_node_id</name>
+      </field>
+      <field>
+        <name>opcua_write_data_type</name>
+      </field>
+      <field>
+        <name>opcua_write_status</name>
+      </field>
+      <field>
+        <name>opcua_write_success</name>
+      </field>
+    </fields>
+    <GUI>
+      <xloc>250</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+</pipeline>

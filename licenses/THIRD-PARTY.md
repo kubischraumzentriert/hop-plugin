@@ -24,6 +24,8 @@ Die Angaben stammen aus den Maven-POMs der gebündelten Artefakte. Die Bibliothe
 | `netty-transport-4.1.119.Final` | [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | `netty-transport-native-unix-common-4.1.119.Final` | [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | `sdk-client-0.6.16` | [Eclipse Public License - v 2.0](https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html) |
+| `sdk-server-0.6.16` | [Eclipse Public License - v 2.0](https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html) |
+| `stack-server-0.6.16` | [Eclipse Public License - v 2.0](https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html) |
 | `sdk-core-0.6.16` | [Eclipse Public License - v 2.0](https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html) |
 | `stack-client-0.6.16` | [Eclipse Public License - v 2.0](https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html) |
 | `stack-core-0.6.16` | [Eclipse Public License - v 2.0](https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html) |

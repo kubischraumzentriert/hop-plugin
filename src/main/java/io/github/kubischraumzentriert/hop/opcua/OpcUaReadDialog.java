@@ -86,7 +86,7 @@ public class OpcUaReadDialog extends BaseTransformDialog {
   }
 
   @Override public String open() {
-    createShell("OPC UA Read");
+    createShell("OPC UA Read — " + PluginVersion.VERSION);
     TabFolder tabs = new TabFolder(shell, SWT.NONE);
     FormData area = new FormData();
     area.left = new FormAttachment(0, margin);

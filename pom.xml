@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.kubischraumzentriert</groupId>
   <artifactId>hop-opcua</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.1</version>
   <name>Hop OPC UA</name>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -10,6 +10,9 @@
     <hop.version>2.20.0</hop.version>
   </properties>
   <dependencies>
+    <dependency><groupId>org.eclipse.milo</groupId><artifactId>sdk-server</artifactId><version>0.6.16</version>
+      <exclusions><exclusion><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId></exclusion></exclusions>
+    </dependency>
     <dependency><groupId>org.eclipse.milo</groupId><artifactId>sdk-client</artifactId><version>0.6.16</version>
       <exclusions><exclusion><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId></exclusion></exclusions>
     </dependency>

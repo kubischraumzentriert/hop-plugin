@@ -1,6 +1,6 @@
 # PDI-Bestandsaufnahme und Übernahmematrix
 
-Referenz ist öffentliches PDI-main bei `f55cddafb882da904b0108e36e5a597e966c2283`. Die Pfade beziehen sich auf dieses Repository. Die Einstufung beschreibt die Übernahmestrategie. Den aktuellen Read-Stand dokumentiert der [Status](../status/OPCUA-READ.md).
+Referenz ist öffentliches PDI-main bei `f55cddafb882da904b0108e36e5a597e966c2283`. Die Pfade beziehen sich auf dieses Repository. Die Einstufung beschreibt die Übernahmestrategie. Den aktuellen Read- und Write-Stand dokumentieren die [Read-Nachweise](../status/OPCUA-READ.md) und [Write-Nachweise](../status/OPCUA-WRITE.md).
 
 Java liegt unter `opc-ua-plugin/src/main/java/io/github/kubischraumzentriert/pdi/opcua/`. Tests liegen im gleichnamigen Test-Paket unter `src/test/java`, KTR- und CSV-Fixtures unter `src/test/resources/pdi`. Die folgenden Prüfnamen bezeichnen Referenztests und spätere Zielprüfungen.
 
@@ -17,9 +17,9 @@ Java liegt unter `opc-ua-plugin/src/main/java/io/github/kubischraumzentriert/pdi
 | Write: OpcUaWriteStep, OpcUaWriteMeta, OpcUaWriteValueConverter | ADAPT | Core und Hop-Adapter | Unklarer Schreibausgang darf nicht wiederholt werden; OpcUaWriteMetaTest, OpcUaWriteValueConverterTest, write KTR | M4 – Seiteneffekte |
 | Analyze Inventory: OpcUaAnalyzeInventory | ADAPT | Core | Tiefe, Zeit und Knotengrenzen; OpcUaAnalyzeTest, analyze-inventory KTR | M4 – Browsing ohne Hop |
 | Analyze Activity: OpcUaActivityMetrics, OpcUaAnalyzeStep | ADAPT | Core und Adapter | UNREADABLE, unzureichende Proben, unverändert; OpcUaAnalyzeTest | M4 – Ergebnisse als Hop-Zeilen |
-| Server: OpcUaServerRuntime, OpcUaServerAddressSpace, OpcUaPublishedVariable | ADAPT | Core | Server-Start/Stop und Variablentypen; OpcUaServerRuntimeIntegrationTest | M5 – Milo-Lifecycle |
-| Server-Import und Typen: OpcUaServerVariableImporter, OpcUaServerValueConverter | ADAPT | Core und Adapter | Typfehler und leere Werte; OpcUaServerVariableImporterTest, OpcUaServerValueConverterTest | M5 – Hop-Typkonvertierung |
-| Mehrquellen und Frische: OpcUaSourceDiagnostic, OpcUaSourceFreshness | REUSE | Core | Timer/Eingangs-Race; OpcUaSourceFreshnessTest, OpcUaSourceDiagnosticTest | M5 – Synchronisierung pro Quelle erhalten |
+| Server: OpcUaServerRuntime, OpcUaServerAddressSpace, OpcUaPublishedVariable | ADAPT | Core | Server-Start/Stop und Variablentypen; OpcUaServerRuntimeIntegrationTest | M5 – Milo-Lifecycle im Hop-Server umgesetzt |
+| Server-Import und Typen: OpcUaServerVariableImporter, OpcUaServerValueConverter | ADAPT | Core und Adapter | Typfehler und leere Werte; OpcUaServerVariableImporterTest, OpcUaServerValueConverterTest | M5 – Hop-Typkonvertierung und Feld-/Read-Import umgesetzt |
+| Mehrquellen und Frische: OpcUaSourceDiagnostic, OpcUaSourceFreshness | REUSE | Core | Timer/Eingangs-Race; OpcUaSourceFreshnessTest, OpcUaSourceDiagnosticTest | M5 – Synchronisierung pro Quelle übernommen |
 | Model Server: OpcUaModelServerStep, OpcUaModelBinding | ADAPT | Core und Adapter | Mehrquellenbindung und unbekannte Ziele; OpcUaModelServerRuntimeIntegrationTest | M6 – Zeilen und Lifecycle an Hop |
 | NodeSet: OpcUaModelNodeSet, OpcUaDiFunctionalGroupNamespace, OpcUaMachineryTypesNamespace | ADAPT | Core | XML-Sicherheit, Typen und Referenzen; OpcUaModelNodeSetTest | M6 – Modellrechte und unterstützten Teilumfang prüfen |
 | Metadaten: alle *Meta und PdiXmlBoolean | REIMPLEMENT | Hop-Adapter | XML-Roundtrip und Injection; OpcUaReadTest und spätere Transform-Tests | M1–M7 – native Hop-Annotationen |

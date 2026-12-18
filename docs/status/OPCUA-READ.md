@@ -1,6 +1,6 @@
 # OPC UA Read – lokaler Entwicklungsstand
 
-Stand 18.12.2026. Version 0.1.0-SNAPSHOT bleibt unverändert. Veröffentlichung und Release sind nicht erfolgt.
+Stand 18.12.2026. Plugin-Version 0.1.1. Ein GitHub-Release ist nicht erfolgt.
 
 ## Umfang
 

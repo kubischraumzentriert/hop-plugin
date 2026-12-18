@@ -10,25 +10,67 @@ import org.eclipse.swt.SWT;
 final class OpcUaHelp {
   private static final String DOCUMENTATION_URL =
       "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-read.md";
+  private static final String WRITE_DOCUMENTATION_URL =
+      "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-write.md";
+  private static final String SERVER_DOCUMENTATION_URL =
+      "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-server.md";
   private OpcUaHelp() { }
 
+  static void openServer(Shell shell) {
+    open(shell, "hop.opcua.server.help.url", SERVER_DOCUMENTATION_URL, "opcua-server-help.html");
+  }
+
   static void open(Shell shell) {
+    open(shell, false);
+  }
+
+  static void openWrite(Shell shell) {
+    open(shell, true);
+  }
+
+  private static void open(Shell shell, boolean write) {
+    open(shell, write ? "hop.opcua.write.help.url" : "hop.opcua.help.url",
+        write ? WRITE_DOCUMENTATION_URL : DOCUMENTATION_URL,
+        write ? "opcua-write-help.html" : "opcua-read-help.html");
+  }
+
+  private static void open(Shell shell, String property, String defaultUrl, String resource) {
     try {
-      String url = System.getProperty("hop.opcua.help.url", DOCUMENTATION_URL);
+      String url = System.getProperty(property, defaultUrl);
       if (url.isBlank() || "offline".equalsIgnoreCase(url)) {
-        Path page = Files.createTempFile("hop-opcua-read-help-", ".html");
+        Path page = Files.createTempFile("hop-opcua-help-", ".html");
         page.toFile().deleteOnExit();
-        try (var source = OpcUaHelp.class.getResourceAsStream("/opcua-read-help.html")) {
+        try (var source = OpcUaHelp.class.getResourceAsStream("/" + resource)) {
           if (source == null) throw new IllegalStateException("Help page missing");
           Files.copy(source, page, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         }
         url = page.toUri().toString();
       }
-      if (!Program.launch(url)) throw new IllegalStateException("Browser could not be opened");
+      if (!launch(url)) throw new IllegalStateException("Browser could not be opened");
     } catch (Exception e) {
       MessageBox message = new MessageBox(shell, SWT.ICON_WARNING | SWT.OK);
-      message.setMessage("Help could not be opened. See docs/opcua-read.md in the repository.");
+      message.setMessage("Help could not be opened. See the OPC UA documentation in the repository.");
       message.open();
     }
+  }
+
+  private static boolean launch(String url) {
+    try {
+      if (java.awt.Desktop.isDesktopSupported()
+          && java.awt.Desktop.getDesktop().isSupported(java.awt.Desktop.Action.BROWSE)) {
+        java.awt.Desktop.getDesktop().browse(java.net.URI.create(url));
+        return true;
+      }
+    } catch (Exception | LinkageError ignored) { }
+    try { if (Program.launch(url)) return true; }
+    catch (RuntimeException ignored) { }
+    if (System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("linux")) {
+      try {
+        new ProcessBuilder("xdg-open", url).redirectErrorStream(true)
+            .redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
+        return true;
+      } catch (java.io.IOException ignored) { }
+    }
+    return false;
   }
 }

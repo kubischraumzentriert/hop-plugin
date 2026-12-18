@@ -5,8 +5,8 @@
 | M1 | Transform, Metadaten, Injection, Packaging | Nachweise im Status |
 | M2 | Core, Milo-Verbindung, Read, Polling, Browse | lokal implementiert, Nachweise im Status |
 | M3 | Trigger, Deadband, Reconnect, Fehlerpfade | Read-Anteile lokal implementiert, weitere Transform-Funktionen offen |
-| M4 | Write ohne blindes Wiederholen, Analyze | geplant |
-| M5 | Server, Multi-Source, Frische | geplant |
+| M4 | Write ohne blindes Wiederholen, Analyze | Write lokal umgesetzt, Analyze geplant |
+| M5 | Server, Multi-Source, Frische | lokal umgesetzt, Nachweise im Status |
 | M6 | Model Server und NodeSet2 | geplant |
 | M7 | Injection-Templates und E2E-Qualifikation | geplant |
 | M8 | Plattformnachweise, Release-Qualifikation | geplant |

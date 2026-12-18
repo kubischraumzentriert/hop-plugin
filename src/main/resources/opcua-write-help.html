@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>OPC UA Write</title>
+<body style="max-width:60rem;margin:2rem auto;font:16px sans-serif">
+<h1>OPC UA Write</h1>
+<p>SINGLE writes one configured NodeId, value and data type. INPUT_FIELDS writes once per input row using NodeId, value and data type fields. Namespace is optional.</p>
+<p>Supported types include Boolean, signed and unsigned integers, Float, Double, String, DateTime, Guid and binary ByteString.</p>
+<p>Results contain opcua_write_node_id, opcua_write_data_type, opcua_write_status and opcua_write_success. Bad or uncertain status stops the transform unless continuation is enabled in input mode. Network errors are never automatically retried because the write outcome may be unknown.</p>
+<p>Configure the security policy, mode, credentials and trusted server certificate. Trust-All is for isolated tests only.</p>
+<p>Set hop.opcua.write.help.url to another URL or offline to use this page.</p>
+</body>

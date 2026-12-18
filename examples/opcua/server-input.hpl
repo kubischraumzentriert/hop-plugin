@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info><name>server-input</name><description/><pipeline_type>Normal</pipeline_type></info>
+  <notepads/>
+  <order><hop><from>Input</from><to>Server</to><enabled>Y</enabled></hop></order>
+  <transform>
+    <name>Input</name><type>DataGrid</type><distribute>Y</distribute><copies>1</copies>
+    <data><line><item>22</item><item>101</item></line><line><item>42</item><item>105</item></line></data>
+    <fields>
+      <field><name>temperature</name><type>Integer</type><length>-1</length><precision>-1</precision></field>
+      <field><name>pressure</name><type>Integer</type><length>-1</length><precision>-1</precision></field>
+    </fields>
+    <GUI><xloc>100</xloc><yloc>100</yloc></GUI>
+  </transform>
+  <transform>
+    <name>Server</name><type>KubischOpcUaServer</type><distribute>Y</distribute><copies>1</copies>
+    <bind_address>127.0.0.1</bind_address><advertised_host>127.0.0.1</advertised_host>
+    <port>4858</port><path>/hop-test/</path><namespace_uri>urn:hop:opcua:server:test</namespace_uri>
+    <security_policy>None</security_policy><security_mode>None</security_mode>
+    <variables>
+      <variable><nodeId>Temperature</nodeId><browseName>Temperature</browseName><dataType>Int32</dataType><inputField>temperature</inputField><initialValue>0</initialValue></variable>
+      <variable><nodeId>Pressure</nodeId><browseName>Pressure</browseName><dataType>Int32</dataType><inputField>pressure</inputField><initialValue>0</initialValue></variable>
+    </variables>
+    <GUI><xloc>260</xloc><yloc>100</yloc></GUI>
+  </transform>
+</pipeline>
