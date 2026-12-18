@@ -1,10 +1,10 @@
 # OPC UA Read – lokaler Entwicklungsstand
 
-Stand 18.12.2026. Plugin-Version 0.1.1. Ein GitHub-Release ist nicht erfolgt.
+Stand 18.12.2026. Plugin-Version 0.1.2. Ein GitHub-Release ist nicht erfolgt.
 
 ## Umfang
 
-Der Read-Transform nutzt Eclipse Milo für Verbindung und Lesen. Der SWT-Dialog bietet Browse mit Suche und Mehrfachauswahl, Vorschau, Eingabefelder für dynamische NodeIds, Polling, Batch Read, Trigger, Deadband, Statusrouting, Capture-Gap-Meldungen, Security und Reconnect. Metadaten sind injizierbar. Der Hilfebutton öffnet die GitHub-Seite auf dem Feature-Branch. Die JVM-Eigenschaft `hop.opcua.help.url` kann eine andere URL oder `offline` für die eingebettete Hilfe setzen.
+Der Read-Transform nutzt Eclipse Milo für Verbindung und Lesen. Der SWT-Dialog bietet Browse mit Suche und Mehrfachauswahl, Vorschau, Eingabefelder für dynamische NodeIds, Polling, Batch Read, Trigger, Deadband, Statusrouting, Capture-Gap-Meldungen, Security und Reconnect. Metadaten sind injizierbar. Der native Hilfebutton öffnet die GitHub-Seite auf dem Feature-Branch. Eine optionale eigene Hilfe wird über `hop.opcua.help.url` konfiguriert.
 
 ## Nachweise
 

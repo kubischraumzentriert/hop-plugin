@@ -152,7 +152,7 @@ public final class OpcUaServerRuntime {
         .setApplicationUri("urn:apache:hop:opcua:server")
         .setProductUri("urn:apache:hop:opcua:server")
         .setBuildInfo(new BuildInfo("urn:apache:hop:opcua:server", "Apache Hop",
-            "Hop OPC UA Server", "0.1.1", "", DateTime.now()))
+            "Hop OPC UA Server", "0.1.2", "", DateTime.now()))
         .setEndpoints(endpoints);
     if (identity != null) {
       configBuilder.setCertificateManager(new DefaultCertificateManager(identity.keyPair, identity.certificate));

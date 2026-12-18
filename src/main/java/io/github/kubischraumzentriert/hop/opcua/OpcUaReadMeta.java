@@ -10,7 +10,7 @@ import org.apache.hop.metadata.api.IHopMetadataProvider;
 import org.apache.hop.pipeline.transform.BaseTransformMeta;
 import org.apache.hop.pipeline.transform.TransformMeta;
 
-@Transform(id = "KubischOpcUaRead", name = "OPC UA Read",
+@Transform(id = "KubischOpcUaRead", documentationUrl = OpcUaHelp.DOCUMENTATION_URL, name = "OPC UA Read",
     description = "Read OPC UA variables by polling or trigger subscription.",
     categoryDescription = "Input", image = "opcua.svg")
 public class OpcUaReadMeta extends BaseTransformMeta<OpcUaRead, OpcUaReadData> {

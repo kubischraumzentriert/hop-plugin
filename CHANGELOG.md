@@ -1,4 +1,8 @@
 # Changelog
+## 0.1.2
+- Der native Hop-Hilfebutton öffnet die jeweilige Plugin-Dokumentation. Doppelte Hilfebuttons werden standardmäßig vermieden.
+- Regressionstest für die Dokumentationsadressen aller drei Transforms.
+
 ## 0.1.1
 - OPC UA Server mit Variablenimport, Mehrquellen-Zuordnung, Diagnose und sicheren Endpoints ergänzt.
 - Server-Hilfe mit GitHub-Dokumentation verknüpft.

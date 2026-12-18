@@ -208,8 +208,9 @@ public class OpcUaReadDialog extends BaseTransformDialog {
       var scroll = (org.eclipse.swt.custom.ScrolledComposite) item.getControl();
       scroll.setMinSize(scroll.getContent().computeSize(SWT.DEFAULT, SWT.DEFAULT));
     }
-    buildButtonBar().ok(e -> save()).custom("Help", e -> OpcUaHelp.open(shell))
-        .cancel(e -> { transformName = null; shell.dispose(); }).build();
+    var buttons = buildButtonBar().ok(e -> save());
+    if (OpcUaHelp.hasReadOverride()) buttons.custom("Eigene Hilfe", e -> OpcUaHelp.open(shell));
+    buttons.cancel(e -> { transformName = null; shell.dispose(); }).build();
     setSize();
     shell.setSize(Math.max(shell.getSize().x, 740), Math.max(shell.getSize().y, 560));
     shell.open();

@@ -143,8 +143,9 @@ public class OpcUaServerDialog extends BaseTransformDialog {
     text(security, "password", "Passwort", input.getPassword(), true);
     insecureAuth = check(security, "Benutzeranmeldung ohne Transportverschlüsselung erlauben", input.isUsernameWithoutSecurity());
     text(security, "directory", "Sicherheitsverzeichnis (optional)", input.getSecurityDirectory(), false);
-    buildButtonBar().ok(e -> save()).custom("Hilfe", e -> OpcUaHelp.openServer(shell))
-        .cancel(e -> { transformName = null; shell.dispose(); }).build();
+    var buttons = buildButtonBar().ok(e -> save());
+    if (OpcUaHelp.hasServerOverride()) buttons.custom("Eigene Hilfe", e -> OpcUaHelp.openServer(shell));
+    buttons.cancel(e -> { transformName = null; shell.dispose(); }).build();
     setSize(); shell.setSize(Math.max(shell.getSize().x, 900), Math.max(shell.getSize().y, 580));
     shell.open();
     while (!shell.isDisposed()) if (!shell.getDisplay().readAndDispatch()) shell.getDisplay().sleep();

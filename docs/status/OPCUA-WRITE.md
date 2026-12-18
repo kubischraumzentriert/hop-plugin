@@ -1,6 +1,6 @@
 # OPC UA Write – Nachweise
 
-Stand 18.12.2026. Entwicklungskandidat 0.1.1.
+Stand 18.12.2026. Entwicklungskandidat 0.1.2.
 
 ## Umfang
 

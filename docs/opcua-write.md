@@ -22,4 +22,4 @@ Security Policy, Message Security Mode, Benutzername, Passwort beziehungsweise H
 
 ## Hilfe
 
-Der Hilfebutton öffnet die [GitHub-Seite auf dem Feature-Branch](https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-write.md). Die JVM-Eigenschaft `hop.opcua.write.help.url` kann eine andere URL oder `offline` für die eingebettete Hilfe setzen.
+Der native Hop-Hilfebutton öffnet die [GitHub-Seite auf dem Feature-Branch](https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-write.md). Mit der JVM-Eigenschaft `hop.opcua.write.help.url` erscheint zusätzlich **Eigene Hilfe** für eine andere URL oder `offline` für die eingebettete Hilfe.

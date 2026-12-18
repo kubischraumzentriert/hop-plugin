@@ -21,4 +21,4 @@ Rows contain node_id, value, value_native, value_type, status, source_timestamp,
 Hop stores value_native as JSON to support mixed OPC UA scalar and array types while allowing execution data to be serialized. value_type retains the OPC UA type name.
 
 ## Help location
-The Help button opens this document on the feat/hop-bootstrap branch of the GitHub repository. After merging, set the JVM property `hop.opcua.help.url` to the desired branch URL, for example `https://github.com/kubischraumzentriert/hop-plugin/blob/main/docs/opcua-read.md`. Set it to `offline` to use the embedded HTML help.
+The native Hop Help button opens this document on the feat/hop-bootstrap branch. If the JVM property `hop.opcua.help.url` is set, the additional **Eigene Hilfe** button opens that URL. Set the property to `offline` to open the embedded HTML help. The native button continues to use the GitHub URL.

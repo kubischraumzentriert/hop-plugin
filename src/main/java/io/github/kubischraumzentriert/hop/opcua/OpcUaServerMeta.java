@@ -7,7 +7,7 @@ import org.apache.hop.core.row.IRowMeta;
 import org.apache.hop.metadata.api.HopMetadataProperty;
 import org.apache.hop.pipeline.transform.BaseTransformMeta;
 
-@Transform(id = "KubischOpcUaServer", name = "OPC UA Server", categoryDescription = "Output",
+@Transform(id = "KubischOpcUaServer", documentationUrl = OpcUaHelp.SERVER_DOCUMENTATION_URL, name = "OPC UA Server", categoryDescription = "Output",
     description = "Publish input fields as OPC UA variables.", image = "opcua-server.svg")
 public class OpcUaServerMeta extends BaseTransformMeta<OpcUaServer, OpcUaServerData> {
   @HopMetadataProperty(key = "bind_address", injectionKey = "BIND_ADDRESS")

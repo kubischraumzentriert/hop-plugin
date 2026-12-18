@@ -24,4 +24,4 @@ Bei sicherem Betrieb erzeugt der Server bei Bedarf eine persistente Identität i
 
 ## Hilfe und Betrieb
 
-Der Hilfebutton öffnet diese Seite auf GitHub. Mit `hop.opcua.server.help.url` kann die URL überschrieben werden. `offline` öffnet die eingebettete Hilfe. Beim Stoppen der Pipeline wird der Server beendet. Für jeden Server ist eine eigene Portbindung erforderlich. Mehrere Transform-Kopien dürfen denselben Port nicht gleichzeitig belegen.
+Der native Hop-Hilfebutton öffnet diese Seite auf GitHub. Mit `hop.opcua.server.help.url` erscheint zusätzlich **Eigene Hilfe** für eine andere URL. `offline` öffnet dort die eingebettete Hilfe. Beim Stoppen der Pipeline wird der Server beendet. Für jeden Server ist eine eigene Portbindung erforderlich. Mehrere Transform-Kopien dürfen denselben Port nicht gleichzeitig belegen.

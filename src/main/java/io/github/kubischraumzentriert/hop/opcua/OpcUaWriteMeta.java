@@ -11,7 +11,7 @@ import org.apache.hop.metadata.api.IHopMetadataProvider;
 import org.apache.hop.pipeline.transform.BaseTransformMeta;
 import org.apache.hop.pipeline.transform.TransformMeta;
 
-@Transform(id = "KubischOpcUaWrite", name = "OPC UA Write", categoryDescription = "Output",
+@Transform(id = "KubischOpcUaWrite", documentationUrl = OpcUaHelp.WRITE_DOCUMENTATION_URL, name = "OPC UA Write", categoryDescription = "Output",
     description = "Write a configured OPC UA variable or values from input rows.", image = "opcua-write.svg")
 public class OpcUaWriteMeta extends BaseTransformMeta<OpcUaWrite, OpcUaWriteData> {
   public static final String MODE_SINGLE = "SINGLE";

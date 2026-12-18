@@ -8,13 +8,17 @@ import org.eclipse.swt.widgets.Shell;
 import org.eclipse.swt.SWT;
 
 final class OpcUaHelp {
-  private static final String DOCUMENTATION_URL =
+  static final String DOCUMENTATION_URL =
       "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-read.md";
-  private static final String WRITE_DOCUMENTATION_URL =
+  static final String WRITE_DOCUMENTATION_URL =
       "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-write.md";
-  private static final String SERVER_DOCUMENTATION_URL =
+  static final String SERVER_DOCUMENTATION_URL =
       "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-server.md";
   private OpcUaHelp() { }
+
+  static boolean hasReadOverride() { return System.getProperty("hop.opcua.help.url") != null; }
+  static boolean hasWriteOverride() { return System.getProperty("hop.opcua.write.help.url") != null; }
+  static boolean hasServerOverride() { return System.getProperty("hop.opcua.server.help.url") != null; }
 
   static void openServer(Shell shell) {
     open(shell, "hop.opcua.server.help.url", SERVER_DOCUMENTATION_URL, "opcua-server-help.html");

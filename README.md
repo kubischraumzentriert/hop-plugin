@@ -27,7 +27,7 @@ Das JAR unter `target/` enthält den Hop-Annotationsindex. Für die lokale Insta
 - [Roadmap und Backlog](docs/roadmap/roadmap.md)
 - [Entwicklung](docs/development/workflow.md)
 
-Die Plugin-Version ist 0.1.1. Ein GitHub-Release ist separat freizugeben.
+Die Plugin-Version ist 0.1.2. Ein GitHub-Release ist separat freizugeben.
 
 ## Laufzeitprüfung unter Linux
 Mit installiertem Hop 2.20.0 und Java 21:
@@ -44,7 +44,7 @@ Der zusätzliche Trigger-Test benötigt den Wii-Simulator mit den Nodes Sequence
 OPCUA_TEST_ENDPOINT="opc.tcp://localhost:4841/wii/" HOP_TEST_FIXTURES=read-trigger scripts/test-hop.sh "$HOP_HOME"
 ```
 
-Read, Write und Server öffnen ihre jeweilige GitHub-Dokumentation auf dem Feature-Branch. Nach einem Merge können `hop.opcua.help.url`, `hop.opcua.write.help.url` und `hop.opcua.server.help.url` auf den Zielbranch gesetzt werden. Der Wert `offline` öffnet die eingebettete HTML-Hilfe.
+Der native Hop-Hilfebutton öffnet die jeweilige GitHub-Dokumentation. Bei gesetzter JVM-Eigenschaft `hop.opcua.help.url`, `hop.opcua.write.help.url` oder `hop.opcua.server.help.url` erscheint zusätzlich **Eigene Hilfe**. Der Wert `offline` öffnet dort die eingebettete HTML-Hilfe.
 
 [Hinweise zu gebündelten Bibliotheken](licenses/THIRD-PARTY.md)
 
