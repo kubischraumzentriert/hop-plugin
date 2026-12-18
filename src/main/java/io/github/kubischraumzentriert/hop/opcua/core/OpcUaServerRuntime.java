@@ -47,6 +47,8 @@ public final class OpcUaServerRuntime {
   private final DefaultTrustListManager trustList;
   private final ScheduledExecutorService diagnosticsRefresher;
   private boolean started;
+  private OpcUaMachineryTypesNamespace machineryNamespace;
+  private OpcUaDiFunctionalGroupNamespace diNamespace;
 
   private OpcUaServerRuntime(OpcUaServer server, OpcUaServerAddressSpace addressSpace,
       DefaultTrustListManager trustList, boolean diagnosticsEnabled) {
@@ -90,6 +92,17 @@ public final class OpcUaServerRuntime {
       String policyName, String modeName, String username, String password,
       boolean usernameAuthenticationWithoutTransportSecurity, Path securityDirectory,
       boolean diagnosticsEnabled, List<OpcUaSourceDiagnostic> sourceDiagnostics) throws Exception {
+    return start(bindAddress, advertisedHost, port, path, namespaceUri, variables, policyName,
+        modeName, username, password, usernameAuthenticationWithoutTransportSecurity, securityDirectory,
+        diagnosticsEnabled, sourceDiagnostics, null);
+  }
+
+  static OpcUaServerRuntime start(String bindAddress, String advertisedHost, int port,
+      String path, String namespaceUri, List<OpcUaPublishedVariable> variables,
+      String policyName, String modeName, String username, String password,
+      boolean usernameAuthenticationWithoutTransportSecurity, Path securityDirectory,
+      boolean diagnosticsEnabled, List<OpcUaSourceDiagnostic> sourceDiagnostics,
+      OpcUaModelNodeSet model) throws Exception {
     SecurityPolicy policy = toPolicy(policyName);
     MessageSecurityMode mode = toMode(modeName);
     boolean noSecurity = policy == SecurityPolicy.None;
@@ -152,7 +165,7 @@ public final class OpcUaServerRuntime {
         .setApplicationUri("urn:apache:hop:opcua:server")
         .setProductUri("urn:apache:hop:opcua:server")
         .setBuildInfo(new BuildInfo("urn:apache:hop:opcua:server", "Apache Hop",
-            "Hop OPC UA Server", "0.1.3", "", DateTime.now()))
+            "Hop OPC UA Server", "0.1.4", "", DateTime.now()))
         .setEndpoints(endpoints);
     if (identity != null) {
       configBuilder.setCertificateManager(new DefaultCertificateManager(identity.keyPair, identity.certificate));
@@ -169,14 +182,26 @@ public final class OpcUaServerRuntime {
     OpcUaServerConfig config = configBuilder.build();
 
     OpcUaServer server = new OpcUaServer(config);
+    if (model != null) {
+      for (String uri : model.getNamespaceUris()) server.getNamespaceTable().addUri(uri);
+      server.getNamespaceTable().addUri("http://opcfoundation.org/UA/DI/");
+    }
     OpcUaServerAddressSpace addressSpace = new OpcUaServerAddressSpace(server, namespaceUri,
-        variables, diagnosticsEnabled, sourceDiagnostics);
+        variables, diagnosticsEnabled, sourceDiagnostics, model);
     server.getAddressSpaceManager().register(addressSpace);
     addressSpace.startup();
     OpcUaServerRuntime runtime = new OpcUaServerRuntime(server, addressSpace, trustList,
         diagnosticsEnabled);
     runtime.started = true;
     try {
+      if (model != null) {
+        runtime.diNamespace = new OpcUaDiFunctionalGroupNamespace(server);
+        runtime.machineryNamespace = new OpcUaMachineryTypesNamespace(server, runtime.diNamespace);
+        server.getAddressSpaceManager().register(runtime.diNamespace);
+        server.getAddressSpaceManager().register(runtime.machineryNamespace);
+        runtime.diNamespace.startup();
+        runtime.machineryNamespace.startup();
+      }
       server.startup().get(20, TimeUnit.SECONDS);
       runtime.startDiagnosticsRefresher();
       return runtime;
@@ -184,6 +209,10 @@ public final class OpcUaServerRuntime {
       runtime.shutdown();
       throw e;
     }
+  }
+
+  public void updateModelVariable(String uri, String nodeId, Object value) {
+    addressSpace.updateModelVariable(uri, nodeId, value);
   }
 
   public void update(String nodeId, Object value) {
@@ -347,6 +376,8 @@ public final class OpcUaServerRuntime {
     if (started) {
       started = false;
       try {
+        if (machineryNamespace != null) machineryNamespace.shutdown();
+        if (diNamespace != null) diNamespace.shutdown();
         addressSpace.shutdown();
         server.shutdown().get(10, TimeUnit.SECONDS);
       } catch (Exception ignored) {

@@ -1,6 +1,6 @@
 # Projektstatus
 
-Stand 18.12.2026. Entwicklungskandidat 0.1.3 auf dem Feature-Branch. Der Umfang umfasst OPC UA Read, Write, Server und Analyze.
+Stand 18.12.2026. Entwicklungskandidat 0.1.4 auf dem Feature-Branch. Der Umfang umfasst OPC UA Read, Write, Server und Analyze.
 
 | Prüfung | Stand |
 |---|---|
@@ -17,7 +17,7 @@ Stand 18.12.2026. Entwicklungskandidat 0.1.3 auf dem Feature-Branch. Der Umfang 
 
 Details stehen im [Read-Nachweis](OPCUA-READ.md), [Write-Nachweis](OPCUA-WRITE.md) und [Server-Nachweis](OPCUA-SERVER.md). Der [HOP-001-Bericht](HOP-001.md) dokumentiert den historischen M0/M1-Stand.
 
-Model Server steht in der [Roadmap](../roadmap/roadmap.md). Ein Release ist nicht freigegeben.
+Der Model Server ist lokal implementiert. Linux-Nachweise und offene Plattformprüfungen stehen im [Model-Server-Status](OPCUA-MODEL-SERVER.md). Ein Release ist nicht freigegeben.
 
 Die Help-URLs werden über die Hop-Transform-Annotation registriert und per Regressionstest geprüft.
 

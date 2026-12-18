@@ -31,6 +31,8 @@ final class OpcUaServerAddressSpace extends ManagedNamespaceWithLifecycle {
   private final List<OpcUaSourceDiagnostic> sourceDiagnostics;
   private final boolean diagnosticsEnabled;
   private final SubscriptionModel subscriptionModel;
+  private final OpcUaModelNodeSet modelNodeSet;
+  private final Map<String, UaVariableNode> modelVariables = new LinkedHashMap<>();
 
   OpcUaServerAddressSpace(OpcUaServer server, String namespaceUri,
       List<OpcUaPublishedVariable> definitions) {
@@ -41,7 +43,14 @@ final class OpcUaServerAddressSpace extends ManagedNamespaceWithLifecycle {
       List<OpcUaPublishedVariable> definitions, boolean diagnosticsEnabled,
       List<OpcUaSourceDiagnostic> sourceDiagnostics) {
 
+    this(server, namespaceUri, definitions, diagnosticsEnabled, sourceDiagnostics, null);
+  }
+
+  OpcUaServerAddressSpace(OpcUaServer server, String namespaceUri,
+      List<OpcUaPublishedVariable> definitions, boolean diagnosticsEnabled,
+      List<OpcUaSourceDiagnostic> sourceDiagnostics, OpcUaModelNodeSet modelNodeSet) {
     super(server, namespaceUri);
+    this.modelNodeSet = modelNodeSet;
     this.definitions = definitions;
     this.diagnosticsEnabled = diagnosticsEnabled;
     this.sourceDiagnostics = sourceDiagnostics == null
@@ -89,6 +98,7 @@ final class OpcUaServerAddressSpace extends ManagedNamespaceWithLifecycle {
   }
 
   private void createNodes() {
+    if (modelNodeSet != null) { createModelNodes(); return; }
     UShort index = getNamespaceIndex();
     UaFolderNode folder = new UaFolderNode(getNodeContext(), new NodeId(index, "Hop"),
         new QualifiedName(index, "Hop"), LocalizedText.english("Hop"));
@@ -117,6 +127,92 @@ final class OpcUaServerAddressSpace extends ManagedNamespaceWithLifecycle {
       folder.addOrganizes(node);
       nodes.put(definition.getNodeId(), node);
     }
+  }
+
+  private void createModelNodes() {
+    Map<String, org.eclipse.milo.opcua.sdk.server.nodes.UaNode> loaded = new LinkedHashMap<>();
+    for (OpcUaModelNodeSet.ModelNode model : modelNodeSet.getNodes()) {
+      NodeId nodeId = modelNodeId(model.nodeId);
+      String[] browse = model.browseName.split(":", 2);
+      UShort browseIndex = browse.length == 2
+          ? modelNamespaceIndex(Integer.parseInt(browse[0])) : UShort.valueOf(0);
+      String browseText = browse.length == 2 ? browse[1] : browse[0];
+      QualifiedName browseName = new QualifiedName(browseIndex, browseText);
+      LocalizedText display = LocalizedText.english(model.displayName.isEmpty() ? browseText : model.displayName);
+      org.eclipse.milo.opcua.sdk.server.nodes.UaNode node;
+      if ("UAObject".equals(model.kind)) {
+        NodeId typeDefinition = modelNodeId(model.typeDefinition);
+        node = org.eclipse.milo.opcua.sdk.server.nodes.UaObjectNode.builder(getNodeContext())
+            .setNodeId(nodeId).setBrowseName(browseName).setDisplayName(display)
+            .setDescription(model.description.isEmpty() ? null : LocalizedText.english(model.description))
+            .setTypeDefinition(typeDefinition).build();
+      } else {
+        NodeId typeDefinition = modelNodeId(model.typeDefinition);
+        NodeId dataType = dataTypeId(OpcUaModelNodeSet.dataTypeName(model.dataType));
+        DataValue initialValue = model.value == null
+            ? new DataValue(Variant.NULL_VALUE, new StatusCode(org.eclipse.milo.opcua.stack.core.StatusCodes.Bad_WaitingForInitialData), DateTime.NULL_VALUE, DateTime.NULL_VALUE)
+            : new DataValue(new Variant(model.value), StatusCode.GOOD, DateTime.now(), DateTime.now());
+        node = org.eclipse.milo.opcua.sdk.server.nodes.UaVariableNode.builder(getNodeContext())
+            .setNodeId(nodeId).setBrowseName(browseName).setDisplayName(display)
+            .setDescription(model.description.isEmpty() ? null : LocalizedText.english(model.description))
+            .setDataType(dataType).setValueRank(Integer.parseInt(model.valueRank))
+            .setTypeDefinition(typeDefinition).setAccessLevel(AccessLevel.CurrentRead)
+            .setUserAccessLevel(AccessLevel.CurrentRead).setValue(initialValue).build();
+        if (model.value == null) {
+          modelVariables.put(modelKey(OpcUaModelNodeSet.namespaceUriFor(model.nodeId,
+              modelNodeSet.getNamespaceUris()), OpcUaModelNodeSet.identifier(model.nodeId)),
+              (UaVariableNode) node);
+        }
+      }
+      getNodeManager().addNode(node);
+      loaded.put(model.nodeId, node);
+    }
+    for (OpcUaModelNodeSet.ModelNode model : modelNodeSet.getNodes()) {
+      for (OpcUaModelNodeSet.ModelReference reference : model.references) {
+        if ("HasTypeDefinition".equals(reference.type) || "i=40".equals(reference.type)) continue;
+        NodeId source = reference.forward ? modelNodeId(model.nodeId) : modelNodeId(reference.target);
+        NodeId target = reference.forward ? modelNodeId(reference.target) : modelNodeId(model.nodeId);
+        getNodeManager().addReference(new Reference(source, referenceTypeId(reference.type),
+            target.expanded(), true));
+      }
+    }
+  }
+
+  private UShort modelNamespaceIndex(int nodeSetIndex) {
+    if (nodeSetIndex == 0) return UShort.valueOf(0);
+    if (nodeSetIndex > modelNodeSet.getNamespaceUris().size()) {
+      throw new IllegalArgumentException("NodeSet namespace index is outside the declared URI table: " + nodeSetIndex);
+    }
+    UShort index = getServer().getNamespaceTable().getIndex(modelNodeSet.getNamespaceUris().get(nodeSetIndex - 1));
+    if (index == null) throw new IllegalStateException("Namespace URI was not registered: "
+        + modelNodeSet.getNamespaceUris().get(nodeSetIndex - 1));
+    return index;
+  }
+
+  private NodeId modelNodeId(String nodeId) {
+    int ns = OpcUaModelNodeSet.namespaceIndex(nodeId);
+    String identifier = OpcUaModelNodeSet.identifier(nodeId);
+    UShort namespace = modelNamespaceIndex(ns);
+    return NodeId.parse("ns=" + namespace.intValue() + ";" + identifier);
+  }
+
+  private static NodeId referenceTypeId(String type) {
+    switch (type) {
+      case "Organizes": return Identifiers.Organizes;
+      case "HasComponent": return Identifiers.HasComponent;
+      case "HasProperty": return Identifiers.HasProperty;
+      default: return NodeId.parse(type);
+    }
+  }
+
+  private static String modelKey(String uri, String identifier) { return uri + "|" + identifier; }
+
+
+  void updateModelVariable(String namespaceUri, String typedNodeId, Object value) {
+    UaVariableNode node = modelVariables.get(modelKey(namespaceUri, typedNodeId));
+    if (node == null) throw new IllegalArgumentException("Target is not a live model variable: " + typedNodeId);
+    DateTime now = DateTime.now();
+    node.setValue(new DataValue(new Variant(value), StatusCode.GOOD, now, now));
   }
 
   private void createDiagnosticNodes(UShort index) {
@@ -206,6 +302,7 @@ final class OpcUaServerAddressSpace extends ManagedNamespaceWithLifecycle {
   }
 
   private static NodeId dataTypeId(String type) {
+    if ("LocalizedText".equals(type)) return Identifiers.LocalizedText;
     if ("LocalizedText".equals(type)) return Identifiers.LocalizedText;
     switch (OpcUaScalarConverter.canonicalType(type)) {
       case "Boolean": return Identifiers.Boolean;

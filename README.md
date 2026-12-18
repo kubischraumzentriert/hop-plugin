@@ -7,6 +7,8 @@ Der OPC UA Server veröffentlicht Eingabezeilen und statische Variablen mit opti
 
 OPC UA Analyze bietet begrenztes Inventory und zeitbasierte Activity-Analyse.
 
+Der OPC UA Model Server veröffentlicht NodeSet2-Modelle mit expliziten Quellen-Zuordnungen.
+
 ## Bauen
 JDK 21 und Maven 3 verwenden.
 
@@ -26,13 +28,14 @@ Das JAR unter `target/` enthält den Hop-Annotationsindex. Für die lokale Insta
 - [OPC UA Analyze und Hilfe](docs/opcua-analyze.md)
 - [Analyze-Nachweise](docs/status/OPCUA-ANALYZE.md)
 - [Beispiele einschließlich Multi Source](docs/examples.md)
+- [OPC UA Model Server](docs/opcua-model-server.md)
 - [Status](docs/status/status.md)
 - [Bestandsaufnahme und Übernahmematrix](docs/architecture/pdi-inventory.md)
 - [Hop-Analyse und Zielarchitektur](docs/architecture/architecture.md)
 - [Roadmap und Backlog](docs/roadmap/roadmap.md)
 - [Entwicklung](docs/development/workflow.md)
 
-Die Plugin-Version ist 0.1.3. Ein GitHub-Release ist separat freizugeben.
+Die Plugin-Version ist 0.1.4. Ein GitHub-Release ist separat freizugeben.
 
 ## Laufzeitprüfung unter Linux
 Mit installiertem Hop 2.20.0 und Java 21:

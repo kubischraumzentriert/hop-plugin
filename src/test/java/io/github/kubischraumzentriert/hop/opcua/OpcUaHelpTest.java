@@ -11,6 +11,7 @@ class OpcUaHelpTest {
     check(OpcUaWriteMeta.class, "opcua-write.md");
     check(OpcUaServerMeta.class, "opcua-server.md");
     check(OpcUaAnalyzeMeta.class, "opcua-analyze.md");
+    check(OpcUaModelServerMeta.class, "opcua-model-server.md");
   }
 
   private static void check(Class<?> meta, String page) {

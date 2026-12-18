@@ -1,4 +1,10 @@
 # Changelog
+## 0.1.4
+- OPC UA Model Server mit lokalem NodeSet2-Import und typisierten Quellen-Zuordnungen ergänzt.
+- Multi Source Read mit zwei unabhängigen Testquellen und Readback ergänzt.
+- JavaScript-Beispiel mit Routing nach Source ID und NodeId sowie typisierten Eingabefeldern ergänzt.
+- Source-NodeId-Auswahl aus passenden vorgelagerten Reads und Modellbaum-Auswahl ergänzt.
+
 ## 0.1.3
 - OPC UA Analyze mit Inventory und Activity ergänzt.
 - Multi-Source-, Inventory- und Activity-Beispiele mit lokalem Testlauf ergänzt.

@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <name>OPC UA Model Server Multi Source Read</name>
+    <description>Two independent readers mapped to one NodeSet2 model</description>
+    <pipeline_type>Normal</pipeline_type>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>Read casting</from>
+      <to>Tag casting</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Read filling</from>
+      <to>Tag filling</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tag casting</from>
+      <to>Model Server</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tag filling</from>
+      <to>Model Server</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Read casting</name>
+    <type>KubischOpcUaRead</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <endpoint>opc.tcp://127.0.0.1:4859/source/</endpoint>
+    <namespace_uri>urn:hop:example:model-source</namespace_uri>
+    <node_ids>C1040_K01_MAT_KG,C1040_SHOT_P1_FILL_MM</node_ids>
+    <polling_enabled>Y</polling_enabled>
+    <polling_interval_ms>1000</polling_interval_ms>
+    <poll_count>0</poll_count>
+    <batch_read_enabled>Y</batch_read_enabled>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>100</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Tag casting</name>
+    <type>Constant</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>100</yloc>
+    </GUI>
+    <fields>
+      <field>
+        <name>source_id</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>casting-1040</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+  </transform>
+  <transform>
+    <name>Read filling</name>
+    <type>KubischOpcUaRead</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <endpoint>opc.tcp://127.0.0.1:4860/source/</endpoint>
+    <namespace_uri>urn:hop:example:model-source</namespace_uri>
+    <node_ids>F1035_BKT_TRSP_NR</node_ids>
+    <polling_enabled>Y</polling_enabled>
+    <polling_interval_ms>1000</polling_interval_ms>
+    <poll_count>0</poll_count>
+    <batch_read_enabled>Y</batch_read_enabled>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>320</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Tag filling</name>
+    <type>Constant</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>320</yloc>
+    </GUI>
+    <fields>
+      <field>
+        <name>source_id</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>filling-1035</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+  </transform>
+  <transform>
+    <name>Model Server</name>
+    <type>KubischOpcUaModelServer</type>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <bind_address>127.0.0.1</bind_address>
+    <advertised_host>127.0.0.1</advertised_host>
+    <port>4861</port>
+    <path>/model/</path>
+    <model_file>classpath:/models/model-server-example-v1.nodeset2.xml</model_file>
+    <source_id_field>source_id</source_id_field>
+    <source_node_id_field>node_id</source_node_id_field>
+    <security_policy>None</security_policy>
+    <security_mode>None</security_mode>
+    <bindings>
+      <binding>
+        <sourceId>casting-1040</sourceId>
+        <sourceNodeId>C1040_K01_MAT_KG</sourceNodeId>
+        <inputField>value</inputField>
+        <targetNamespaceUri>urn:kubischraumzentriert:pdi:model-server:synthetic-v1</targetNamespaceUri>
+        <targetNodeId>s=Workplace.1.040/CastingVessel/process_snapshot/amount_of_material/value</targetNodeId>
+      </binding>
+      <binding>
+        <sourceId>casting-1040</sourceId>
+        <sourceNodeId>C1040_SHOT_P1_FILL_MM</sourceNodeId>
+        <inputField>value</inputField>
+        <targetNamespaceUri>urn:kubischraumzentriert:pdi:model-server:synthetic-v1</targetNamespaceUri>
+        <targetNodeId>s=Workplace.1.040/CastingVessel/CurrentShot/MeasurementPosition1/fill_level</targetNodeId>
+      </binding>
+      <binding>
+        <sourceId>filling-1035</sourceId>
+        <sourceNodeId>F1035_BKT_TRSP_NR</sourceNodeId>
+        <inputField>value</inputField>
+        <targetNamespaceUri>urn:kubischraumzentriert:pdi:model-server:synthetic-v1</targetNamespaceUri>
+        <targetNodeId>s=Workplace.1.035/BucketTransport/bucket_transport_id</targetNodeId>
+      </binding>
+    </bindings>
+    <GUI>
+      <xloc>580</xloc>
+      <yloc>210</yloc>
+    </GUI>
+  </transform>
+</pipeline>

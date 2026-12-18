@@ -16,6 +16,8 @@ final class OpcUaHelp {
       "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-server.md";
   static final String ANALYZE_DOCUMENTATION_URL =
       "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-analyze.md";
+  static final String MODEL_DOCUMENTATION_URL =
+      "https://github.com/kubischraumzentriert/hop-plugin/blob/feat/hop-bootstrap/docs/opcua-model-server.md";
   private OpcUaHelp() { }
 
   static boolean hasAnalyzeOverride() { return System.getProperty("hop.opcua.analyze.help.url") != null; }

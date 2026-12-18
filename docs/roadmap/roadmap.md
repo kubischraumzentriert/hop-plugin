@@ -7,7 +7,7 @@
 | M3 | Trigger, Deadband, Reconnect, Fehlerpfade | Read-Anteile lokal implementiert, weitere Transform-Funktionen offen |
 | M4 | Write ohne blindes Wiederholen, Analyze | Write und Analyze lokal umgesetzt |
 | M5 | Server, Multi-Source, Frische | lokal umgesetzt, Nachweise im Status |
-| M6 | Model Server und NodeSet2 | geplant |
+| M6 | Model Server und NodeSet2 | lokal implementiert |
 | M7 | Injection-Templates und E2E-Qualifikation | geplant |
 | M8 | Plattformnachweise, Release-Qualifikation | geplant |
 | M9 | OData-Gap-Analyse | geplant |

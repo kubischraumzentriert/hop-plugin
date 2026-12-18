@@ -10,6 +10,8 @@ Die Pipelines liegen unter `examples/opcua/`.
 | analyze-inventory | Teilbaum mit Grenzen und Lesetest inventarisieren |
 | analyze-limit | Teilscan bei erreichter Knotengrenze |
 | analyze-activity | Änderungen einer expliziten Variablen beobachten |
+| model-server-multi-source-read-script | Modellserver mit JavaScript-Routing und typisierten Feldern |
+| model-server-multi-source-read | Zwei Quellen auf ein NodeSet2-Modell abbilden |
 | multi-source | Zwei Read-Quellen mit gleicher Source NodeId auf einen Server abbilden |
 
 ## Lokaler Mehrquellen-Test
@@ -34,3 +36,5 @@ python3 scripts/test-support/example-source.py 4860 100001
 Anschließend `multi-source.hpl` in Hop öffnen und starten. Unter `opc.tcp://127.0.0.1:4861/multi-source/` sind `SequenceA`, `SequenceB` und `Diagnose/SourceA` beziehungsweise `Diagnose/SourceB` browsebar. Die Pipeline läuft bis zum Stopp. Die Analyze-Beispiele können währenddessen gegen Quelle A ausgeführt werden. Für andere Quellen Endpoint, Namespace, NodeIds und Typen anpassen.
 
 `server-input.hpl` und die Multi-Source-Pipeline bleiben nach Eingabeende aktiv. Für Write-Beispiele ausschließlich einen geeigneten Testserver verwenden.
+
+[Model Server und Testanleitung](opcua-model-server.md).
